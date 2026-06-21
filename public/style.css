@@ -1,0 +1,259 @@
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  
+  /* PERBAIKAN: Menambahkan gambar dengan lapisan background gelap transparan (Overlay) */
+  background: linear-gradient(180deg, rgba(15, 23, 42, 0.65) 0%, rgba(2, 6, 23, 0.85) 100%),
+              url('pildun.png'); /* Sesuaikan nama & path file gambar kamu di sini */
+              
+  background-size: cover;        /* Memaksa gambar memenuhi seluruh layar komputer */
+  background-position: center;   /* Memastikan gambar tetap fokus di tengah stadion */
+  background-attachment: fixed;  /* Gambar diam di tempat saat kotak chat di-scroll */
+  color: #111827;
+}
+
+.container {
+  max-width: 680px;
+  margin: 40px auto;
+  padding: 26px;
+  background: rgba(255, 255, 255, 0.96);
+  border-radius: 28px;
+  box-shadow: 0 24px 80px rgba(15, 23, 42, 0.18);
+  border: 1px solid rgba(148, 163, 184, 0.15);
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.brand-icon {
+  width: 54px;
+  height: 54px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(135deg, #5b8def 0%, #37b8f0 100%);
+  color: #ffffff;
+  font-size: 24px;
+  box-shadow: 0 16px 32px rgba(59, 130, 246, 0.18);
+}
+
+.chat-header h1 {
+  margin: 0;
+  font-size: 1.45rem;
+  letter-spacing: -0.03em;
+}
+
+.subtitle {
+  margin: 4px 0 0;
+  color: #475569;
+  font-size: 0.95rem;
+}
+
+.status-pill {
+  padding: 10px 16px;
+  border-radius: 999px;
+  background: rgba(16, 185, 129, 0.12);
+  color: #047857;
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.chat-box {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-height: 480px;
+  max-height: 64vh;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: 24px;
+  background: #f8fafc;
+  border: 1px solid rgba(148, 163, 184, 0.18);
+  box-shadow: inset 0 0 0 1px rgba(148, 163, 184, 0.06);
+  margin-bottom: 18px;
+}
+
+/* ==================== PERBAIKAN STRUKTUR CHAT ==================== */
+.message {
+  display: grid;
+  grid-template-columns: auto 1fr; /* Kolom 1: Avatar, Kolom 2: Teks */
+  align-items: flex-start;
+  gap: 12px;
+  padding: 16px 18px;
+  border-radius: 24px;
+  max-width: 78%;
+  position: relative;
+  box-shadow: 0 18px 40px rgba(15, 23, 42, 0.05);
+}
+
+/* Container teks utama di dalam chat */
+.message-text {
+  line-height: 1.6;
+  white-space: pre-wrap;          /* Menjaga enter/baris baru dari Gemini AI tetap rapi */
+  word-break: break-word;         /* Mencegah teks meluber keluar layar */
+  display: block;                 /* Menjaga aliran teks paragraf normal */
+}
+
+/* Elemen pseudo untuk avatar */
+.message::before {
+  content: '';
+  width: 34px;
+  height: 34px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+  flex-shrink: 0;
+}
+
+/* Pengaturan Pesan Bot */
+.message.bot {
+  align-self: flex-start;
+  background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+  color: #0f172a;
+}
+
+.message.bot::before {
+  content: '🤖';
+  background: #e2e8f0;
+  grid-column: 1;                 /* Bot Avatar di kolom kiri */
+}
+
+.message.bot .message-text {
+  grid-column: 2;                 /* Bot Teks di kolom kanan */
+}
+
+/* Pengaturan Pesan User */
+.message.user {
+  align-self: flex-end;
+  background: linear-gradient(135deg, #4338ca 0%, #2563eb 100%);
+  color: #ffffff;
+  grid-template-columns: 1fr auto; /* Dibalik: Kolom 1 Teks, Kolom 2 Avatar */
+}
+
+.message.user .message-text {
+  grid-column: 1;                 /* User Teks di sebelah kiri */
+  text-align: left;
+}
+
+.message.user::before {
+  content: '👤';
+  background: rgba(255, 255, 255, 0.16);
+  grid-column: 2;                 /* User Avatar di sebelah kanan */
+  grid-row: 1;
+}
+/* ================================================================= */
+
+.chat-form {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+}
+
+input[type="text"] {
+  width: 100%;
+  min-height: 52px;
+  padding: 14px 18px;
+  border-radius: 18px;
+  border: 1px solid rgba(148, 163, 184, 0.3);
+  background: #ffffff;
+  color: #0f172a;
+  font-size: 1rem;
+  outline: none;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.12);
+}
+
+button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-width: 120px;
+  padding: 14px 18px;
+  border: none;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #2563eb 0%, #4338ca 100%);
+  color: #ffffff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 18px 46px rgba(37, 99, 235, 0.2);
+}
+
+.button-icon {
+  display: inline-flex;
+  transform: rotate(90deg);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  border: 0;
+}
+
+@media (max-width: 640px) {
+  .container {
+    margin: 24px 16px;
+    padding: 20px;
+  }
+
+  .chat-box {
+    min-height: 420px;
+    padding: 16px;
+  }
+
+  .chat-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .status-pill {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+.footer-credit {
+  position: fixed; /* Mengunci posisi tulisan agar menempel di layar browser */
+  bottom: 20px;    /* Jarak 20px dari batas bawah layar */
+  right: 20px;     /* Jarak 20px dari batas kanan layar */
+  
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #94a3b8;  /* Warna abu-abu terang agar kontras dengan gambar stadion */
+  
+  font-family: inherit;
+  letter-spacing: 0.05em;
+  z-index: 999999; /* Lapisan paling depan agar tidak tertutup kotak chat */
+  pointer-events: none; /* Supaya tidak mengganggu area klik kursor */
+  
+  /* Memberikan efek bayangan hitam tipis agar teks selalu terbaca jelas */
+  text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6); 
+}
